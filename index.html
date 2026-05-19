@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星辰人格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "STKaiti", "KaiTi", "SimSun", serif;
+            background: #05001a;
+            color: #e8e4f8;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .star {
+            position: fixed;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%,100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 欢迎页 */
+        .welcome {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            color: #ffd8b8;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .welcome p {
+            font-size: 17px;
+            color: #e8e4f8;
+            margin-bottom: 60px;
+            opacity: 0.8;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #f0e8ff;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .option {
+            display: block;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,216,184,0.3);
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover,
+        .option.selected {
+            background: rgba(255,216,184,0.15);
+            border-color: #ffd8b8;
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .progress {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid #ffd8b8;
+            color: #ffd8b8;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: "STKaiti", serif;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .btn:hover {
+            background: rgba(255,216,184,0.15);
+        }
+    </style>
+</head>
+<body>
+
+<script>
+for(let i=0; i<60; i++){
+    let s = document.createElement("div");
+    s.className = "star";
+    let size = Math.random()*2 +1;
+    s.style.width = size+"px";
+    s.style.height = size+"px";
+    s.style.left = Math.random()*100+"%";
+    s.style.top = Math.random()*100+"%";
+    s.style.animationDelay = Math.random()*3+"s";
+    document.body.appendChild(s);
+}
+</script>
+
+<div class="container">
+
+    <!-- 欢迎页 -->
+    <div class="page active" id="welcome">
+        <div class="welcome">
+            <h1>✨ 测测你的专属星辰人格 ✨</h1>
+            <p>点击开始，进入星空测试</p>
+            <button class="btn" onclick="startTest()">开始测试</button>
+        </div>
+    </div>
+
+    <!-- 第1题 -->
+    <div class="page" id="page1">
+        <div class="progress">1 / 8</div>
+        <div class="question-card">
+            <p class="question-text">休息放假，你更愿意？</p>
+            <label class="option"><input type="radio" name="q1" value="A"> A. 自己一个人待着，不社交、不凑热闹，沉浸自己小世界</label>
+            <label class="option"><input type="radio" name="q1" value="B"> B. 做点实际安排、充实生活，不喜欢一直放空发呆</label>
+        </div>
+        <button class="btn" onclick="nextPage(1)">下一题</button>
+    </div>
+
+    <!-- 第2题 -->
+    <div class="page" id="page2">
+        <div class="progress">2 / 8</div>
+        <div class="question-card">
+            <p class="question-text">和陌生人相处，你是？</p>
+            <label class="option"><input type="radio" name="q2" value="A"> A. 慢热内敛，不太主动说话，保持安静距离感</label>
+            <label class="option"><input type="radio" name="q2" value="B"> B. 干脆利落，不讨好也不拘谨，保持自我气场</label>
+        </div>
+        <button class="btn" onclick="nextPage(2)">下一题</button>
+    </div>
+
+    <!-- 第3题 -->
+    <div class="page" id="page3">
+        <div class="progress">3 / 8</div>
+        <div class="question-card">
+            <p class="question-text">心里有心事时你会？</p>
+            <label class="option"><input type="radio" name="q3" value="A"> A. 藏在心里自己消化，不喜欢跟人倾诉</label>
+            <label class="option"><input type="radio" name="q3" value="B"> B. 看开放下，不纠结内耗，不把心事放太久</label>
+        </div>
+        <button class="btn" onclick="nextPage(3)">下一题</button>
+    </div>
+
+    <!-- 第4题 -->
+    <div class="page" id="page4">
+        <div class="progress">4 / 8</div>
+        <div class="question-card">
+            <p class="question-text">做重要选择你更信？</p>
+            <label class="option"><input type="radio" name="q4" value="A"> A. 直觉、感觉、心里喜欢就偏向</label>
+            <label class="option"><input type="radio" name="q4" value="B"> B. 理性分析、按规矩原则来，不凭情绪</label>
+        </div>
+        <button class="btn" onclick="nextPage(4)">下一题</button>
+    </div>
+
+    <!-- 第5题 -->
+    <div class="page" id="page5">
+        <div class="progress">5 / 8</div>
+        <div class="question-card">
+            <p class="question-text">朋友随口麻烦你做事？</p>
+            <label class="option"><input type="radio" name="q5" value="A"> A. 不忍心拒绝，能帮就帮，习惯性迁就别人</label>
+            <label class="option"><input type="radio" name="q5" value="B"> B. 不想做就直接婉拒，优先自己感受</label>
+        </div>
+        <button class="btn" onclick="nextPage(5)">下一题</button>
+    </div>
+
+    <!-- 第6题 -->
+    <div class="page" id="page6">
+        <div class="progress">6 / 8</div>
+        <div class="question-card">
+            <p class="question-text">你更喜欢哪种氛围？</p>
+            <label class="option"><input type="radio" name="q6" value="A"> A. 温柔梦幻、诗意氛围感、喜欢脑补和幻想</label>
+            <label class="option"><input type="radio" name="q6" value="B"> B. 简单平淡、安安稳稳、日子规律踏实就好</label>
+        </div>
+        <button class="btn" onclick="nextPage(6)">下一题</button>
+    </div>
+
+    <!-- 第7题 -->
+    <div class="page" id="page7">
+        <div class="progress">7 / 8</div>
+        <div class="question-card">
+            <p class="question-text">面对大家都在追的潮流、网红热点，你会？</p>
+            <label class="option"><input type="radio" name="q7" value="A"> A. 完全无感，一点都不想参与，只想过自己的小日子</label>
+            <label class="option"><input type="radio" name="q7" value="B"> B. 愿意了解看看，感兴趣就跟风尝试，不排斥合群</label>
+        </div>
+        <button class="btn" onclick="nextPage(7)">下一题</button>
+    </div>
+
+    <!-- 第8题 -->
+    <div class="page" id="page8">
+        <div class="progress">8 / 8</div>
+        <div class="question-card">
+            <p class="question-text">别人托付重要事情给你，你的第一反应？</p>
+            <label class="option"><input type="radio" name="q8" value="A"> A. 不太想承担压力，只想管好自己，不想负责别人的事</label>
+            <label class="option"><input type="radio" name="q8" value="B"> B. 本能愿意扛下来，认真负责到底，做靠谱可以依靠的人</label>
+        </div>
+        <button class="btn" onclick="submitTest()">查看结果</button>
+    </div>
+
+</div>
+
+<script>
+function startTest() {
+    document.getElementById('welcome').classList.remove('active');
+    document.getElementById('page1').classList.add('active');
+}
+
+document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+        opt.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        opt.querySelector('input').checked = true;
+    });
+});
+
+function nextPage(num) {
+    let val = document.querySelector(`#page${num} input:checked`);
+    if (!val) {
+        alert('请先选择一个答案哦～');
+        return;
+    }
+    document.getElementById(`page${num}`).classList.remove('active');
+    document.getElementById(`page${num+1}`).classList.add('active');
+}
+
+function getVal(name) {
+    let el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : null;
+}
+
+function submitTest() {
+    let q1 = getVal('q1');
+    let q2 = getVal('q2');
+    let q3 = getVal('q3');
+    let q4 = getVal('q4');
+    let q5 = getVal('q5');
+    let q6 = getVal('q6');
+    let q7 = getVal('q7');
+    let q8 = getVal('q8');
+
+    if(!q1||!q2||!q3||!q4||!q5||!q6||!q7||!q8){
+        alert('请完成所有题目哦～');
+        return;
+    }
+
+    let vega = 0, sirius = 0, venus = 0, polar = 0, pleiades = 0;
+
+    if(q1==="A"){ vega++; pleiades++; } else { polar++; venus++; }
+    if(q2==="A"){ vega++; pleiades++; } else { sirius++; }
+    if(q3==="A"){ vega++; } else { sirius++; venus++; }
+    if(q4==="A"){ pleiades++; vega++; } else { polar++; }
+    if(q5==="A"){ venus++; vega++; } else { sirius++; polar++; }
+    if(q6==="A"){ pleiades++; vega++; } else { venus++; polar++; }
+    if(q7==="A"){ pleiades++; vega++; } else { venus++; }
+    if(q8==="A"){ pleiades++; sirius++; } else { polar++; venus++; }
+
+    let score = {
+        "织女星": vega,
+        "天狼星": sirius,
+        "金星": venus,
+        "北极星": polar,
+        "昴宿星": pleiades
+    };
+
+    let maxName = Object.keys(score).reduce((a,b)=> score[a]>score[b]?a:b);
+    location.href = `result.html?res=${maxName}`;
+}
+</script>
+
+</body>
+</html>
